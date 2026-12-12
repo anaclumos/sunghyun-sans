@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Build web distribution: CSS + woff2 subsets for CDN delivery.
-
-Reads source fonts from fonts/woff2/, generates:
-  - dist/web/css/          per-family CSS files (full + dynamic-subset, normal + minified)
-  - dist/web/woff2/        36 full font files (copy)
-  - dist/web/woff2-dynamic-subset/  ~3000+ subset chunks
-"""
+"""Build full and dynamically subsetted WOFF2 fonts and CSS for CDN delivery."""
 
 from __future__ import annotations
 
@@ -40,45 +34,21 @@ WEIGHTS: list[tuple[str, int]] = [
     ("Black", 900),
 ]
 
-FAMILIES: dict[str, dict] = {
-    "sunghyun-sans": {
-        "font_family": "Sunghyun Sans",
-        "file_prefix": "SunghyunSans",
-        "unicode_range": None,
-    },
-    "sunghyun-sans-kr": {
-        "font_family": "Sunghyun Sans KR",
-        "file_prefix": "SunghyunSansKR",
-        "unicode_range": "U+AC00-D7AF, U+1100-11FF, U+3130-318F, U+A960-A97F, U+D7B0-D7FF",
-    },
-    "sunghyun-sans-kr-hanja": {
-        "font_family": "Sunghyun Sans KR Hanja",
-        "file_prefix": "SunghyunSansKRHanja",
-        "unicode_range": (
-            "U+AC00-D7AF, U+1100-11FF, U+3130-318F, U+A960-A97F, U+D7B0-D7FF, "
-            "U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF"
-        ),
-    },
-    "sunghyun-sans-jp": {
-        "font_family": "Sunghyun Sans JP",
-        "file_prefix": "SunghyunSansJP",
-        "unicode_range": (
-            "U+3000-303F, U+3040-309F, U+30A0-30FF, U+31F0-31FF, "
-            "U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF, U+FF00-FFEF"
-        ),
-    },
-    "sunghyun-sans-disambiguated": {
-        "font_family": "Sunghyun Sans Disambiguated",
-        "file_prefix": "SunghyunSansDisambiguated",
-        "unicode_range": (
-            "U+AC00-D7AF, U+1100-11FF, U+3130-318F, U+A960-A97F, U+D7B0-D7FF, "
-            "U+3000-303F, U+3040-309F, U+30A0-30FF, U+31F0-31FF, "
-            "U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF, U+FF00-FFEF"
-        ),
-    },
-}
+FAMILIES = (
+    "Sunghyun Sans",
+    "Sunghyun Sans KR",
+    "Sunghyun Sans KR Hanja",
+    "Sunghyun Sans JP",
+    "Sunghyun Sans Disambiguated",
+)
 
 SLICE_SIZE = 150  # codepoints per dynamic-subset slice
+LATIN_TEXT = (
+    set(range(0x0180))
+    | set(range(0x1EA0, 0x1EFA))
+    | set(range(0x2010, 0x2028))
+    | {0x01A0, 0x01A1, 0x01AF, 0x01B0, 0x0300, 0x0301, 0x0302, 0x0303, 0x0306, 0x0309, 0x031B, 0x0323}
+)
 
 # ---------------------------------------------------------------------------
 # Unicode-range helpers
@@ -122,6 +92,7 @@ def subset_font_worker(
         options = ft_subset.Options()
         options.flavor = "woff2"
         options.layout_features = ["*"]
+        options.name_IDs.extend([7, 13, 14])
         options.desubroutinize = True
         options.notdef_outline = True
 
@@ -173,21 +144,22 @@ def main() -> None:
     CSS_DIR.mkdir(parents=True, exist_ok=True)
     WOFF2_DIR.mkdir(parents=True, exist_ok=True)
     SUBSET_DIR.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "LICENSE", DIST_DIR)
 
     with ProcessPoolExecutor() as executor:
-        for slug, info in FAMILIES.items():
-            font_family = info["font_family"]
-            file_prefix = info["file_prefix"]
+        for font_family in FAMILIES:
+            slug = font_family.lower().replace(" ", "-")
+            file_prefix = font_family.replace(" ", "")
 
             # Get codepoints from Regular weight (same glyph set across weights)
             with TTFont(FONTS_DIR / f"{file_prefix}-Regular.woff2") as regular:
-                codepoints = sorted(regular.getBestCmap())
+                codepoints = set(regular.getBestCmap())
             if not codepoints:
                 raise ValueError(f"{file_prefix}-Regular.woff2 maps no codepoints")
-            slices = [
-                codepoints[i : i + SLICE_SIZE]
-                for i in range(0, len(codepoints), SLICE_SIZE)
-            ]
+            latin = sorted(codepoints & LATIN_TEXT)
+            rest = sorted(codepoints - LATIN_TEXT)
+            slices = [latin] if latin else []
+            slices.extend(rest[i : i + SLICE_SIZE] for i in range(0, len(rest), SLICE_SIZE))
 
             full_rules: list[tuple[str, int, str, str | None]] = []
             subset_jobs: list[tuple[Path, Path, list[int]]] = []
@@ -195,14 +167,7 @@ def main() -> None:
             for weight_name, weight_value in WEIGHTS:
                 source = FONTS_DIR / f"{file_prefix}-{weight_name}.woff2"
                 shutil.copy2(source, WOFF2_DIR)
-                full_rules.append(
-                    (
-                        font_family,
-                        weight_value,
-                        f"../woff2/{source.name}",
-                        info["unicode_range"],
-                    )
-                )
+                full_rules.append((font_family, weight_value, f"../woff2/{source.name}", None))
                 for idx, slice_cps in enumerate(slices):
                     subset = SUBSET_DIR / f"{source.stem}.subset.{idx}.woff2"
                     subset_jobs.append((source, subset, slice_cps))

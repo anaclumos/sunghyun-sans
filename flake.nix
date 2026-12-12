@@ -15,7 +15,7 @@
       ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f { pkgs = nixpkgs.legacyPackages.${system}; });
       # Track the GitHub release tag (font internal version is separate, e.g. 1.309).
-      version = "1.1.0";
+      version = "1.2.0";
 
       mkFontPackage =
         {

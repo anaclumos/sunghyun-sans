@@ -61,7 +61,8 @@ Sunghyun Sans includes built-in OpenType features:
 | `case` | Case-sensitive forms | All except Disambiguated |
 | `salt` | Stylistic alternates | All |
 | `ordn` | Ordinals | All |
-| `calt` | Contextual alternates | All |
+| `calt` | Contextual punctuation and math signs | All |
+| `clig` | Typed arrows such as `->`, `<->` and `=>` | All |
 | `jp78`, `jp83`, `jp90`, `nlck` | Japanese glyph standards | KR Hanja, JP, Disambiguated |
 
 Stylistic sets and character variants are listed by the name each font gives them. Sunghyun Sans Disambiguated uses the disambiguated forms by default, so its sets switch to the other form.
@@ -103,6 +104,10 @@ No family has `ss04`, `ss09`, or `cv06`.
 font-feature-settings: "tnum" 1, "zero" 1;
 ```
 
+Tabular figures keep the same width with a slashed zero or alternate digits. Use `cv13` with `tnum` for a footed one in Sunghyun Sans. Disambiguated uses equal-width digits by default.
+
+Typed arrows are on by default. To keep `->` as two characters without changing the punctuation in `A:B` or `1x2`, use `font-feature-settings: "clig" 0`. If you previously disabled `calt` to stop arrows, switch to `clig`.
+
 ## Web Embedding (CDN)
 
 The easiest way to use Sunghyun Sans on the web is via the jsDelivr CDN.
@@ -141,8 +146,8 @@ https://cdn.jsdelivr.net/gh/anaclumos/sunghyun-sans@latest/dist/web/css/
 
 ### Full vs Dynamic Subset
 
-- **Full** loads the entire font file for each weight. Suitable for Latin-only usage where font files are small.
-- **Dynamic Subset** (recommended for CJK) splits each font into small chunks using `unicode-range`. The browser only downloads the characters actually needed on the page. This dramatically reduces initial load time for Korean and Japanese fonts.
+- **Full** loads one file per weight used on the page. The full CJK stylesheets now include Latin letters and digits. If you want a different Latin face, put it first in the font stack.
+- **Dynamic Subset** uses `unicode-range` to load only the chunks a page needs. Common Latin letters, Vietnamese accents and quotation marks share a file so pairs like `Té` and `“A` keep their spacing. This costs more for ASCII alone but avoids extra requests for mixed text. Korean and Japanese text still loads in small chunks.
 
 ### Using Multiple Families
 
@@ -220,7 +225,7 @@ Download the `dist/web/` directory from this repository and serve it from your o
 
 ## Building from Source
 
-The build runs on macOS with [bun](https://bun.sh) and [uv](https://docs.astral.sh/uv/). Each family is exported headlessly by the [Glyphs command-line tool](https://pypi.org/project/glyphs-cli/) with Glyphs 3.4.1 (build 3436), the build that exported the current release, which the tool downloads on first use.
+The build runs on macOS with [bun](https://bun.sh) and [uv](https://docs.astral.sh/uv/). The [Glyphs command-line tool](https://pypi.org/project/glyphs-cli/) exports each family with Glyphs 3.4.1, build 3436. On a clean Mac, install [Glyphs 3](https://updates.glyphsapp.com/Glyphs3.4.1-3436.zip) in Applications first so macOS recognizes `.glyphspackage` documents. The CLI alone can treat them as ordinary folders.
 
 ```bash
 bun install
@@ -228,7 +233,7 @@ bun install
 # Every family, weight, and format, the web distribution, and the release archives
 bunx turbo run build
 
-# Render every character and compare it with the previous release
+# Check text shaping and compare each character with the previous release
 bunx turbo run regression
 
 # The Debian, RPM, and Arch Linux packages of every family, for the version being released
@@ -236,6 +241,8 @@ SUNGHYUN_SANS_VERSION=1.2.0 bunx turbo run packages
 ```
 
 The packages are built with [nFPM](https://nfpm.goreleaser.com), which the build runs through [mise](https://mise.jdx.dev).
+
+You can check the committed fonts on Linux or macOS without running Glyphs. Run `uv run scripts/check-layout.py` to check accent spacing, digit widths, arrows and punctuation in OTF, TTF and the Latin web subsets. Run `uv run scripts/check-font-metadata.py` to check the license notices in the full fonts and every subset. For intentional drawing changes, pass the expected characters to `uv run scripts/regression-test.py --expect` as code points such as `U+0033`.
 
 Turborepo restores a task from its cache when its inputs did not change, so editing one family's source re-exports only that family.
 
