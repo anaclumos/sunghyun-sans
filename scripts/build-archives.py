@@ -32,7 +32,8 @@ def write(archive: Path, files: list[Path]) -> str:
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zip_file:
         for path in files:
             zip_file.write(path, path.name)
-    return f"{archive.name}: {len(files)} files, {archive.stat().st_size} bytes"
+        zip_file.write(ROOT / "LICENSE", "LICENSE")
+    return f"{archive.name}: {len(files)} fonts and LICENSE, {archive.stat().st_size} bytes"
 
 
 def main() -> None:

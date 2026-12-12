@@ -38,9 +38,8 @@ LICENSE_LINES = (
 def problems(path: Path) -> list[str]:
     family = path.name.rsplit("-", 1)[0]
     required = LATIN if family == "SunghyunSans" else CJK
-    font = TTFont(path, lazy=True)
-    records = {nameID: [record.toUnicode() for record in font["name"].names if record.nameID == nameID] for nameID in (0, 7)}
-    font.close()
+    with TTFont(path, lazy=True) as font:
+        records = {nameID: [record.toUnicode() for record in font["name"].names if record.nameID == nameID] for nameID in (0, 7, 13, 14)}
     name = path.relative_to(ROOT)
     found = [f"{name}: no name ID {nameID} record" for nameID, values in records.items() if not values]
     for record in records[0]:
@@ -48,6 +47,8 @@ def problems(path: Path) -> list[str]:
         if len(record) > 500 or "\n" in record or not GOOGLE_FONTS.search(record.lower()):
             found.append(f"{name}: name ID 0 {record!r} fails Google Fonts' copyright format (one line, at most 500 characters)")
     found += [f"{name}: name ID 7 {record!r} lacks {TRADEMARK!r}" for record in records[7] if TRADEMARK not in record]
+    found += [f"{name}: name ID 13 lacks the OFL notice" for record in records[13] if "SIL Open Font License" not in record]
+    found += [f"{name}: name ID 14 lacks the OFL link" for record in records[14] if "openfontlicense.org" not in record]
     return found
 
 
@@ -55,6 +56,11 @@ def main() -> None:
     license_text = (ROOT / "LICENSE").read_text()
     found = [f"LICENSE: missing {line!r}" for line in LICENSE_LINES if line not in license_text]
 
+    subsets = sorted(ROOT.glob("dist/web/woff2-dynamic-subset/*.woff2"))
+    if not subsets:
+        found.append("no dynamic web subsets")
+    if (ROOT / "dist/web/LICENSE").read_text() != license_text:
+        found.append("dist/web/LICENSE does not match LICENSE")
     binaries = sorted(
         path
         for pattern in ("fonts/*/*.otf", "fonts/*/*.ttf", "fonts/*/*.woff", "fonts/*/*.woff2", "dist/web/woff2/*.woff2")
@@ -63,12 +69,12 @@ def main() -> None:
     if not binaries:
         found.append("no font binaries under fonts/ or dist/web/woff2/")
     with ProcessPoolExecutor() as pool:
-        for result in pool.map(problems, binaries, chunksize=4):
+        for result in pool.map(problems, binaries + subsets, chunksize=24):
             found += result
 
     if found:
         sys.exit("\n".join(found))
-    print(f"{len(binaries)} binaries carry the upstream copyright and trademark notices, and LICENSE keeps its Reserved Font Names")
+    print(f"{len(binaries)} full fonts and {len(subsets)} subsets carry the copyright, trademark and license notices")
 
 
 if __name__ == "__main__":

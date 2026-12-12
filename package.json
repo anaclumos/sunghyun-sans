@@ -11,7 +11,7 @@
     "web": "uv run scripts/build-web-dist.py",
     "archives": "uv run scripts/build-archives.py",
     "packages": "uv run scripts/build-packages.py",
-    "regression": "uv run scripts/regression-test.py"
+    "regression": "uv run scripts/check-layout.py && uv run scripts/regression-test.py"
   },
   "devDependencies": {
     "lefthook": "^2.2.2",

@@ -54,7 +54,7 @@
         "fonts:sunghyun-sans-jp",
         "fonts:sunghyun-sans-disambiguated"
       ],
-      "inputs": ["scripts/build-web-dist.py", "pyproject.toml", "uv.lock", ".python-version"],
+      "inputs": ["scripts/build-web-dist.py", "pyproject.toml", "uv.lock", ".python-version", "LICENSE"],
       "outputs": ["dist/web/**"]
     },
     "archives": {
@@ -65,8 +65,8 @@
         "fonts:sunghyun-sans-jp",
         "fonts:sunghyun-sans-disambiguated"
       ],
-      "inputs": ["scripts/build-archives.py"],
-      "outputs": ["release/**"]
+      "inputs": ["scripts/build-archives.py", "LICENSE"],
+      "outputs": ["release/*.zip"]
     },
     "packages": {
       "dependsOn": ["archives"],
@@ -79,13 +79,7 @@
       "inputs": []
     },
     "regression": {
-      "dependsOn": [
-        "fonts:sunghyun-sans",
-        "fonts:sunghyun-sans-kr",
-        "fonts:sunghyun-sans-kr-hanja",
-        "fonts:sunghyun-sans-jp",
-        "fonts:sunghyun-sans-disambiguated"
-      ],
+      "dependsOn": ["web"],
       "cache": false
     }
   }
