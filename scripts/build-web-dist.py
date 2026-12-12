@@ -88,7 +88,7 @@ def codepoints_to_unicode_range(codepoints: list[int]) -> str:
 def subset_font_worker(
     source_path: Path, output_path: Path, codepoints: list[int]
 ) -> None:
-    with TTFont(source_path) as font:
+    with TTFont(source_path, recalcTimestamp=False) as font:
         options = ft_subset.Options()
         options.flavor = "woff2"
         options.layout_features = ["*"]
