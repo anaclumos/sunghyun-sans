@@ -5831,6 +5831,8 @@ code = "lookup LOOKUP_CALT_1 {
 
 lookup LOOKUP_CALT_2_1 {
 # Arrow replacements
+sub less hyphen greater by leftRightArrow;
+sub less.case [hyphen hyphen.case] greater.case by leftRightArrow.case;
 
 # --->
 sub @DASH @DASH @DASH greater by rightLongArrow2;
@@ -8097,8 +8099,6 @@ tag = case;
 },
 {
 code = "lookup LOOKUP_CALT_1;
-lookup LOOKUP_CALT_2_1;
-lookup LOOKUP_CALT_2_2;
 lookup LOOKUP_CALT_3;
 lookup LOOKUP_CALT_4;
 lookup LOOKUP_CALT_5;
@@ -8109,17 +8109,8 @@ lookup LOOKUP_CALT_8;
 tag = calt;
 },
 {
-code = "# Duplicated calt due to the web's inability to support Hangeul characters in calt
-
-lookup LOOKUP_CALT_1;
-lookup LOOKUP_CALT_2_1;
+code = "lookup LOOKUP_CALT_2_1;
 lookup LOOKUP_CALT_2_2;
-lookup LOOKUP_CALT_3;
-lookup LOOKUP_CALT_4;
-lookup LOOKUP_CALT_5;
-lookup LOOKUP_CALT_6;
-lookup LOOKUP_CALT_7;
-lookup LOOKUP_CALT_8;
 ";
 tag = clig;
 },
@@ -9856,7 +9847,14 @@ value = "zero;lookup LOOKUP_ZERO_GOV;
 },
 {
 name = "Replace Feature";
-value = "calt;lookup LOOKUP_CALT_GOV;
+value = "calt;lookup LOOKUP_CALT_1;
+lookup LOOKUP_CALT_3;
+lookup LOOKUP_CALT_4;
+lookup LOOKUP_CALT_5;
+lookup LOOKUP_CALT_6;
+lookup LOOKUP_CALT_7;
+lookup LOOKUP_CALT_8;
+lookup LOOKUP_CALT_GOV;
 ";
 },
 {
@@ -11942,7 +11940,14 @@ value = "zero;lookup LOOKUP_ZERO_GOV;
 },
 {
 name = "Replace Feature";
-value = "calt;lookup LOOKUP_CALT_GOV;
+value = "calt;lookup LOOKUP_CALT_1;
+lookup LOOKUP_CALT_3;
+lookup LOOKUP_CALT_4;
+lookup LOOKUP_CALT_5;
+lookup LOOKUP_CALT_6;
+lookup LOOKUP_CALT_7;
+lookup LOOKUP_CALT_8;
+lookup LOOKUP_CALT_GOV;
 ";
 },
 {
@@ -14028,7 +14033,14 @@ value = "zero;lookup LOOKUP_ZERO_GOV;
 },
 {
 name = "Replace Feature";
-value = "calt;lookup LOOKUP_CALT_GOV;
+value = "calt;lookup LOOKUP_CALT_1;
+lookup LOOKUP_CALT_3;
+lookup LOOKUP_CALT_4;
+lookup LOOKUP_CALT_5;
+lookup LOOKUP_CALT_6;
+lookup LOOKUP_CALT_7;
+lookup LOOKUP_CALT_8;
+lookup LOOKUP_CALT_GOV;
 ";
 },
 {
@@ -16114,7 +16126,14 @@ value = "zero;lookup LOOKUP_ZERO_GOV;
 },
 {
 name = "Replace Feature";
-value = "calt;lookup LOOKUP_CALT_GOV;
+value = "calt;lookup LOOKUP_CALT_1;
+lookup LOOKUP_CALT_3;
+lookup LOOKUP_CALT_4;
+lookup LOOKUP_CALT_5;
+lookup LOOKUP_CALT_6;
+lookup LOOKUP_CALT_7;
+lookup LOOKUP_CALT_8;
+lookup LOOKUP_CALT_GOV;
 ";
 },
 {
@@ -18198,7 +18217,14 @@ value = "zero;lookup LOOKUP_ZERO_GOV;
 },
 {
 name = "Replace Feature";
-value = "calt;lookup LOOKUP_CALT_GOV;
+value = "calt;lookup LOOKUP_CALT_1;
+lookup LOOKUP_CALT_3;
+lookup LOOKUP_CALT_4;
+lookup LOOKUP_CALT_5;
+lookup LOOKUP_CALT_6;
+lookup LOOKUP_CALT_7;
+lookup LOOKUP_CALT_8;
+lookup LOOKUP_CALT_GOV;
 ";
 },
 {
@@ -20284,7 +20310,14 @@ value = "zero;lookup LOOKUP_ZERO_GOV;
 },
 {
 name = "Replace Feature";
-value = "calt;lookup LOOKUP_CALT_GOV;
+value = "calt;lookup LOOKUP_CALT_1;
+lookup LOOKUP_CALT_3;
+lookup LOOKUP_CALT_4;
+lookup LOOKUP_CALT_5;
+lookup LOOKUP_CALT_6;
+lookup LOOKUP_CALT_7;
+lookup LOOKUP_CALT_8;
+lookup LOOKUP_CALT_GOV;
 ";
 },
 {
@@ -22370,7 +22403,14 @@ value = "zero;lookup LOOKUP_ZERO_GOV;
 },
 {
 name = "Replace Feature";
-value = "calt;lookup LOOKUP_CALT_GOV;
+value = "calt;lookup LOOKUP_CALT_1;
+lookup LOOKUP_CALT_3;
+lookup LOOKUP_CALT_4;
+lookup LOOKUP_CALT_5;
+lookup LOOKUP_CALT_6;
+lookup LOOKUP_CALT_7;
+lookup LOOKUP_CALT_8;
+lookup LOOKUP_CALT_GOV;
 ";
 },
 {
@@ -24457,7 +24497,14 @@ value = "zero;lookup LOOKUP_ZERO_GOV;
 },
 {
 name = "Replace Feature";
-value = "calt;lookup LOOKUP_CALT_GOV;
+value = "calt;lookup LOOKUP_CALT_1;
+lookup LOOKUP_CALT_3;
+lookup LOOKUP_CALT_4;
+lookup LOOKUP_CALT_5;
+lookup LOOKUP_CALT_6;
+lookup LOOKUP_CALT_7;
+lookup LOOKUP_CALT_8;
+lookup LOOKUP_CALT_GOV;
 ";
 },
 {
@@ -26543,7 +26590,14 @@ value = "zero;lookup LOOKUP_ZERO_GOV;
 },
 {
 name = "Replace Feature";
-value = "calt;lookup LOOKUP_CALT_GOV;
+value = "calt;lookup LOOKUP_CALT_1;
+lookup LOOKUP_CALT_3;
+lookup LOOKUP_CALT_4;
+lookup LOOKUP_CALT_5;
+lookup LOOKUP_CALT_6;
+lookup LOOKUP_CALT_7;
+lookup LOOKUP_CALT_8;
+lookup LOOKUP_CALT_GOV;
 ";
 },
 {
@@ -29102,7 +29156,14 @@ value = "zero;lookup LOOKUP_ZERO_GOV;
 },
 {
 name = "Replace Feature";
-value = "calt;lookup LOOKUP_CALT_GOV;
+value = "calt;lookup LOOKUP_CALT_1;
+lookup LOOKUP_CALT_3;
+lookup LOOKUP_CALT_4;
+lookup LOOKUP_CALT_5;
+lookup LOOKUP_CALT_6;
+lookup LOOKUP_CALT_7;
+lookup LOOKUP_CALT_8;
+lookup LOOKUP_CALT_GOV;
 ";
 },
 {
@@ -30620,7 +30681,9 @@ underscore = -112;
 "@MMK_R_z" = -96;
 "@MMK_R_zero.subs" = -160;
 ellipsis = -240;
+icircumflex = 0;
 idblgrave = 96;
+idieresis = 0;
 period = -96;
 underscore = -96;
 };
@@ -30800,16 +30863,20 @@ period = -96;
 "@MMK_R_x" = -176;
 "@MMK_R_z" = -128;
 "@MMK_R_zero.subs" = -352;
+acircumflexgrave = -208;
 adieresis = -112;
 ampersand = -96;
 asterisk.case = -96;
 atilde = -112;
 colon.case = -112;
+ecircumflexgrave = -224;
 edieresis = -144;
 ellipsis = -240;
 four = -192;
 hyphen = -208;
+icircumflex = 0;
 less = -224;
+ocircumflexgrave = -224;
 odieresis = -144;
 otilde = -144;
 periodcentered = -224;
@@ -30861,13 +30928,17 @@ vturn = -120;
 "@MMK_R_quotedblbase" = -320;
 "@MMK_R_s" = -128;
 "@MMK_R_zero.subs" = -272;
+acircumflexgrave = -144;
 adieresis = -112;
 ampersand = -144;
+ecircumflexgrave = -144;
 four = -96;
+icircumflex = 0;
 idblgrave = 112;
 less = -208;
 logicalnot = -176;
 multiply = -112;
+ocircumflexgrave = -144;
 otilde = -128;
 periodcentered = -112;
 slash = -208;
@@ -30893,10 +30964,17 @@ underscore = -224;
 "@MMK_R_quotedblbase" = -304;
 "@MMK_R_s" = -96;
 "@MMK_R_zero.subs" = -256;
+acircumflexgrave = -144;
 ampersand = -144;
+ecircumflexgrave = -144;
 four = -96;
+icircumflex = 32;
 idblgrave = 112;
+idieresis = 0;
+imacron = 16;
+itilde = 144;
 less = -208;
+ocircumflexgrave = -144;
 periodcentered = -96;
 };
 "@MMK_L_W.tag" = {
@@ -30935,6 +31013,7 @@ periodcentered = -128;
 "@MMK_R_s" = -192;
 "@MMK_R_u" = -112;
 "@MMK_R_zero.subs" = -320;
+acircumflexgrave = -200;
 alpha = -160;
 ampersand = -176;
 asterisk.case = -112;
@@ -30944,15 +31023,20 @@ drthook = -160;
 dyogh = -160;
 dz = -160;
 dzcurl = -160;
+ecircumflexgrave = -216;
 ellipsis = -272;
 eturn = -160;
 four = -192;
 iacute = -80;
+icircumflex = 0;
 idblgrave = 112;
+idieresis = 0;
+imacron = 0;
 infinity = -96;
 less = -288;
 logicalnot = -144;
 multiply = -128;
+ocircumflexgrave = -216;
 omacron = -160;
 periodcentered = -144;
 qrthook = -160;
@@ -31235,6 +31319,7 @@ Psi = -128;
 "@MMK_R_zero.subs" = -112;
 four = -176;
 hturnhook2 = 112;
+icircumflex = 0;
 idblgrave = 128;
 underscore = -40;
 };
@@ -33322,7 +33407,9 @@ underscore = -112;
 "@MMK_R_z" = -96;
 "@MMK_R_zero.subs" = -156;
 ellipsis = -240;
+icircumflex = 0;
 idblgrave = 96;
+idieresis = 56;
 period = -96;
 underscore = -96;
 };
@@ -33515,16 +33602,20 @@ period = -96;
 "@MMK_R_x" = -172;
 "@MMK_R_z" = -128;
 "@MMK_R_zero.subs" = -343;
+acircumflexgrave = -176;
 adieresis = -112;
 ampersand = -96;
 asterisk.case = -96;
 atilde = -112;
 colon.case = -112;
+ecircumflexgrave = -184;
 edieresis = -144;
 ellipsis = -240;
 four = -192;
 hyphen = -205;
+icircumflex = 0;
 less = -224;
+ocircumflexgrave = -192;
 odieresis = -144;
 otilde = -144;
 periodcentered = -224;
@@ -33576,14 +33667,18 @@ vturn = -120;
 "@MMK_R_quotedblbase" = -320;
 "@MMK_R_s" = -128;
 "@MMK_R_zero.subs" = -265;
+acircumflexgrave = -128;
 adieresis = -112;
 ampersand = -144;
 backslash = 1;
+ecircumflexgrave = -128;
 four = -96;
+icircumflex = 32;
 idblgrave = 112;
 less = -208;
 logicalnot = -176;
 multiply = -112;
+ocircumflexgrave = -128;
 otilde = -128;
 periodcentered = -112;
 questiondown = -4;
@@ -33611,11 +33706,18 @@ underscore = -224;
 "@MMK_R_quotedblbase" = -304;
 "@MMK_R_s" = -96;
 "@MMK_R_zero.subs" = -250;
+acircumflexgrave = -120;
 ampersand = -144;
 backslash = 1;
+ecircumflexgrave = -128;
 four = -96;
+icircumflex = 64;
 idblgrave = 112;
+idieresis = 144;
+imacron = 160;
+itilde = 80;
 less = -208;
+ocircumflexgrave = -128;
 periodcentered = -96;
 questiondown = -4;
 slash = -4;
@@ -33661,6 +33763,7 @@ periodcentered = -128;
 "@MMK_R_s" = -192;
 "@MMK_R_u" = -112;
 "@MMK_R_zero.subs" = -312;
+acircumflexgrave = -152;
 alpha = -160;
 ampersand = -176;
 asterisk.case = -112;
@@ -33670,15 +33773,20 @@ drthook = -160;
 dyogh = -160;
 dz = -160;
 dzcurl = -160;
+ecircumflexgrave = -152;
 ellipsis = -272;
 eturn = -160;
 four = -192;
 iacute = -81;
+icircumflex = 0;
 idblgrave = 112;
+idieresis = 112;
+imacron = 128;
 infinity = -96;
 less = -288;
 logicalnot = -144;
 multiply = -128;
+ocircumflexgrave = -168;
 omacron = -160;
 periodcentered = -144;
 qrthook = -160;
@@ -33977,6 +34085,7 @@ Psi = -128;
 "@MMK_R_zero.subs" = -109;
 four = -176;
 hturnhook2 = 112;
+icircumflex = 0;
 idblgrave = 128;
 underscore = -40;
 };
@@ -36135,7 +36244,9 @@ underscore = -112;
 "@MMK_R_v" = -96;
 "@MMK_R_z" = -96;
 ellipsis = -240;
+icircumflex = 240;
 idblgrave = 96;
+idieresis = 144;
 period = -96;
 underscore = -96;
 };
@@ -36313,16 +36424,20 @@ period = -96;
 "@MMK_R_w" = -176;
 "@MMK_R_x" = -16;
 "@MMK_R_z" = -128;
+acircumflexgrave = -32;
 adieresis = -112;
 ampersand = -96;
 asterisk.case = -96;
 atilde = -112;
 colon.case = -112;
+ecircumflexgrave = -32;
 edieresis = -144;
 ellipsis = -240;
 four = -192;
 hyphen = -96;
+icircumflex = 240;
 less = -224;
+ocircumflexgrave = -48;
 odieresis = -144;
 otilde = -144;
 periodcentered = -224;
@@ -36367,14 +36482,18 @@ vturn = -120;
 "@MMK_R_idieresis" = 240;
 "@MMK_R_quotedblbase" = -320;
 "@MMK_R_s" = -128;
+acircumflexgrave = -48;
 adieresis = -112;
 ampersand = -144;
 backslash = 40;
+ecircumflexgrave = -48;
 four = -96;
+icircumflex = 152;
 idblgrave = 112;
 less = -208;
 logicalnot = -176;
 multiply = -112;
+ocircumflexgrave = -64;
 otilde = -128;
 periodcentered = -112;
 questiondown = -160;
@@ -36400,11 +36519,18 @@ underscore = -224;
 "@MMK_R_m" = -96;
 "@MMK_R_quotedblbase" = -304;
 "@MMK_R_s" = -96;
+acircumflexgrave = -32;
 ampersand = -144;
 backslash = 40;
+ecircumflexgrave = -32;
 four = -96;
+icircumflex = 176;
 idblgrave = 112;
+idieresis = 128;
+imacron = 80;
+itilde = 88;
 less = -208;
+ocircumflexgrave = -56;
 periodcentered = -96;
 questiondown = -160;
 slash = -164;
@@ -36448,6 +36574,7 @@ periodcentered = -128;
 "@MMK_R_registered" = -24;
 "@MMK_R_s" = -192;
 "@MMK_R_u" = -112;
+acircumflexgrave = -48;
 alpha = -160;
 ampersand = -176;
 asterisk.case = -112;
@@ -36457,15 +36584,20 @@ drthook = -160;
 dyogh = -160;
 dz = -160;
 dzcurl = -160;
+ecircumflexgrave = -48;
 ellipsis = -272;
 eturn = -160;
 four = -192;
 iacute = -120;
+icircumflex = 104;
 idblgrave = 112;
+idieresis = 88;
+imacron = 56;
 infinity = -96;
 less = -288;
 logicalnot = -144;
 multiply = -128;
+ocircumflexgrave = -64;
 omacron = -160;
 periodcentered = -144;
 qrthook = -160;
@@ -36748,6 +36880,7 @@ Psi = -128;
 "@MMK_R_s" = -40;
 four = -176;
 hturnhook2 = 112;
+icircumflex = 240;
 idblgrave = 128;
 underscore = -40;
 };
@@ -38888,5 +39021,5 @@ com.typemytype.robofont.shouldAddPointsInSplineConversion = 1;
 UFOFormat = 3;
 };
 versionMajor = 1;
-versionMinor = 309;
+versionMinor = 310;
 }
